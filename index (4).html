@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Родовід партій · znohub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#E8322B; --red2:#F2766B; --red-deep:#C42019;
+  --bg:#FFF4F3; --pink:#FFE1DE; --pink2:#FFD0CB;
+  --card:#FFFFFF; --ink:#1E1A1A; --muted:#6E5F5E; --line:#F3B4AE;
+  --ok:#1F9D55; --ok-bg:#E3F6EA; --bad-bg:#FFE6E4;
+  --shadow:0 6px 18px rgba(200,40,30,.12);
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1A1212; --pink:#2E1C1B; --pink2:#40211F; --card:#241818;
+    --ink:#F7ECEB; --muted:#C2A9A6; --line:#6A2F2B; --ok:#4ACB7F; --ok-bg:#183024; --bad-bg:#3A1B19;
+    --shadow:0 6px 18px rgba(0,0,0,.35); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1A1212; --pink:#2E1C1B; --pink2:#40211F; --card:#241818;
+  --ink:#F7ECEB; --muted:#C2A9A6; --line:#6A2F2B; --ok:#4ACB7F; --ok-bg:#183024; --bad-bg:#3A1B19;
+  --shadow:0 6px 18px rgba(0,0,0,.35); color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+/* Brand bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;padding:10px 16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--bg)}
+.topbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;background:var(--pink);border-radius:999px;padding:8px 18px}
+.logo{font-weight:800;font-size:24px;letter-spacing:-.045em;line-height:1;white-space:nowrap;display:inline-flex;align-items:baseline}
+.logo svg{width:.6em;height:.6em;margin:0 .03em 0 .01em;flex:none;position:relative;top:.03em}
+.logo svg circle{fill:currentColor}
+.logo svg path{stroke:var(--pink)}
+.handle{margin-left:auto;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.handle svg{width:16px;height:16px}
+.steps{display:flex;gap:6px}
+.step{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--card);color:var(--muted);border:2px solid var(--line)}
+.step.on{background:var(--red);color:#fff;border-color:var(--red)}
+.step.done{background:var(--ok);border-color:var(--ok);color:#fff}
+
+/* Chevron banner */
+.banner{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(100deg,var(--red) 0%,var(--red2) 100%);color:#fff;padding:22px 24px;text-align:center}
+.banner svg.chev{position:absolute;top:0;height:100%;width:34%;opacity:.22;pointer-events:none}
+.banner svg.l{left:0}.banner svg.r{right:0;transform:scaleX(-1)}
+.banner h1,.banner h2{position:relative;margin:0;font-weight:500;letter-spacing:-.01em}
+.banner h1{font-size:clamp(30px,6vw,52px);line-height:1.05}
+.banner h2{font-size:clamp(22px,3.6vw,32px)}
+
+main{max-width:1180px;margin:0 auto;padding:6px 16px 40px}
+
+/* Intro */
+.intro{display:grid;gap:22px;max-width:820px;margin:18px auto 0}
+.intro .lead{font-size:19px;max-width:62ch;margin:0 auto;text-align:center}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.plan div{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.plan b{display:block;color:var(--red);font-size:28px;font-weight:800;line-height:1}
+.plan strong{display:block;margin:8px 0 4px;font-size:17px}
+.plan p{margin:0;color:var(--muted);font-size:14px}
+.btn{border:0;border-radius:14px;padding:14px 26px;font-weight:700;font-size:17px;background:var(--red);color:#fff;box-shadow:var(--shadow);transition:transform .12s,background .12s}
+.btn:hover{background:var(--red-deep)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--card);color:var(--red);border:2px solid var(--red);box-shadow:none}
+.center{text-align:center}
+
+/* Stage layout */
+.stage-head{margin:14px 0 16px}
+.task{margin:14px auto 0;max-width:70ch;text-align:center;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.pool{position:sticky;top:84px;background:var(--pink);border-radius:22px;padding:14px;max-height:calc(100vh - 100px);overflow-y:auto;overscroll-behavior:contain}
+.pool h3{margin:2px 4px 10px;font-size:16px}
+.pool-list{display:flex;flex-direction:column;gap:8px}
+.pcard{display:block;width:100%;text-align:left;background:var(--card);border:2px solid transparent;border-radius:14px;padding:10px 12px;box-shadow:var(--shadow);touch-action:manipulation;transition:transform .12s,border-color .12s}
+.pcard b{display:block;font-size:17px;font-weight:800;color:var(--red)}
+.pcard small{display:block;color:var(--muted);font-size:13px;line-height:1.3}
+.pcard.sel{border-color:var(--red);transform:translateX(-4px)}
+.pool .empty{color:var(--muted);font-size:14px;margin:4px}
+.pool-tools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.chipbtn{border:1.5px solid var(--red);background:transparent;color:var(--red);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.chipbtn[aria-pressed="true"]{background:var(--red);color:#fff}
+
+/* Tree */
+.branch{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:16px 16px 20px;margin-bottom:16px}
+.branch h3{margin:0 0 4px;font-size:18px}
+.branch .sub{margin:0 0 14px;color:var(--muted);font-size:14px}
+.row{display:grid;grid-template-columns:1fr 78px 1fr;align-items:stretch}
+.row.center>.slot,.row.center>.anchor{grid-column:1/-1;justify-self:center;width:calc(50% - 39px)}
+.row.pair>:nth-child(1){grid-column:1}.row.pair>:nth-child(2){grid-column:2}.row.pair>:nth-child(3){grid-column:3}
+.vlink{height:46px;position:relative}
+.vlink .v{position:relative;grid-column:1/-1;justify-self:center;width:3px;background:var(--red)}
+.vlink.left .v{grid-column:1}
+.vlink .v::after{content:"";position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--red);border-bottom:0}
+.lbl{position:absolute;white-space:nowrap;font-size:12.5px;font-weight:600;color:var(--red-deep);background:var(--pink);border-radius:999px;padding:2px 9px}
+.vlink .lbl{left:10px;top:50%;transform:translateY(-60%)}
+.hlink{position:relative;display:flex;align-items:center}
+.hlink::before{content:"";position:absolute;left:4px;right:10px;height:3px;background:var(--red);top:50%}
+.hlink::after{content:"";position:absolute;right:2px;top:50%;transform:translateY(-50%);border:7px solid transparent;border-left-color:var(--red);border-right:0}
+.hlink .lbl{left:50%;top:calc(50% - 26px);transform:translateX(-50%)}
+.merge{height:52px;position:relative}
+.merge svg{position:absolute;inset:0;width:100%;height:100%}
+.merge .lbl{left:50%;top:50%;transform:translate(-50%,-50%)}
+[data-theme] .lbl{color:var(--red-deep)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lbl{color:#FFB3AC}}
+:root[data-theme="dark"] .lbl{color:#FFB3AC}
+
+.slot,.anchor{min-height:92px;border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;text-align:left}
+.slot{border:2px dashed var(--line);background:var(--bg);transition:background .15s,border-color .15s}
+.slot:hover,.slot.over{border-color:var(--red);background:var(--pink)}
+.armed .slot:not(.filled){border-color:var(--red)}
+.slot .yr{font-size:24px;font-weight:800;color:var(--red);line-height:1}
+.slot .clue{font-size:13.5px;color:var(--ink);margin-top:4px;line-height:1.3}
+.slot .lead{font-size:12.5px;color:var(--muted);margin-top:3px}
+.slot.filled{border:2px solid var(--red);background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;cursor:default}
+.slot.filled .abbr{font-size:22px;font-weight:800;line-height:1}
+.slot.filled .full{font-size:12.5px;line-height:1.25;margin-top:4px;opacity:.95}
+.slot.filled .yr2{font-size:12.5px;font-weight:700;margin-top:4px;opacity:.85}
+.anchor{border:2px solid var(--line);background:var(--pink)}
+.anchor .abbr{font-size:20px;font-weight:800}
+.anchor .full{font-size:12.5px;color:var(--muted)}
+.note{align-self:center;font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding:4px 10px}
+.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* Boards (leaders) */
+.boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.board{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:12px;text-align:left;min-height:130px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,background .15s}
+.board:hover,.board.over,.armed .board:not(.full){border-color:var(--red)}
+.board.full{border-style:solid;border-color:var(--ok)}
+.board .abbr{font-size:22px;font-weight:800;color:var(--red);line-height:1}
+.board .full-n{font-size:12.5px;color:var(--muted);line-height:1.25}
+.dots{display:flex;gap:5px;margin:2px 0}
+.dots span{width:9px;height:9px;border-radius:50%;background:var(--pink2)}
+.dots span.on{background:var(--ok)}
+.got{display:flex;flex-wrap:wrap;gap:5px}
+.got span{background:var(--ok-bg);color:var(--ok);font-weight:600;font-size:13px;border-radius:999px;padding:3px 9px}
+
+/* Baskets */
+.baskets{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.basket{border-radius:22px;padding:18px;text-align:left;min-height:300px;border:2px dashed var(--line);background:var(--card);display:flex;flex-direction:column;gap:10px;transition:border-color .15s}
+.basket:hover,.basket.over,.armed .basket{border-color:var(--red)}
+.basket h3{margin:0;font-size:22px;font-weight:700}
+.basket p{margin:0;color:var(--muted);font-size:14px}
+.basket .got span{font-size:14px}
+
+/* Feedback */
+.fb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 32px));border-radius:16px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:40;display:none;gap:10px;align-items:flex-start;background:var(--card);border-left:6px solid var(--ok)}
+.fb.show{display:flex}
+.fb.bad{border-left-color:var(--red);background:var(--bad-bg)}
+.fb.good{background:var(--ok-bg)}
+.fb b{display:block;margin-bottom:2px}
+.fb p{margin:0;font-size:14.5px}
+.fb .x{margin-left:auto;background:none;border:0;font-size:20px;line-height:1;color:var(--muted);padding:0 4px}
+
+.next{margin:22px 0 0;display:none;justify-content:center}
+.next.show{display:flex}
+
+/* Results */
+.res{max-width:760px;margin:18px auto 0;display:grid;gap:18px}
+.score{display:flex;align-items:center;gap:22px;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px}
+.ring{--p:0;width:120px;height:120px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--red) calc(var(--p)*1%),var(--pink2) 0)}
+.ring span{width:94px;height:94px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:30px;font-weight:800}
+.score h2{margin:0 0 4px;font-size:24px}
+.score p{margin:0;color:var(--muted)}
+.tbl{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:8px 18px}
+.tbl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--pink2)}
+.tbl strong{white-space:nowrap}
+.tbl div:last-child{border:0}
+.mist{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:16px 18px}
+.mist h3{margin:0 0 8px}
+.mist li{margin:6px 0;font-size:15px}
+.mist ul{margin:0;padding-left:20px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .pool{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:none;overflow:visible;border-radius:20px 20px 0 0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 24px rgba(0,0,0,.12)}
+  .pool h3{font-size:14px;margin:0 2px 8px}
+  .pool-list{flex-direction:row;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}
+  .pcard{flex:none;width:200px;scroll-snap-align:start}
+  .pcard.sel{transform:translateY(-4px)}
+  .pool-tools{margin-top:6px}
+  main.playing{padding-bottom:200px}
+  .fb{bottom:calc(170px + env(safe-area-inset-bottom,0px))}
+  .handle span{display:none}
+}
+@media (max-width:620px){
+  .plan{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr 46px 1fr}
+  .row.center>.slot,.row.center>.anchor{width:calc(50% - 23px)}
+  .slot,.anchor{min-height:84px;padding:8px 9px}
+  .slot .yr{font-size:20px}
+  .slot.filled .abbr{font-size:18px}
+  .hlink .lbl{font-size:10px;padding:1px 5px;top:calc(50% - 22px)}
+  .baskets{grid-template-columns:1fr}
+  .basket{min-height:160px}
+  .score{flex-direction:column;text-align:center}
+  .topbar-in{padding:6px 12px;gap:10px}
+  .step{width:26px;height:26px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="logo" aria-label="znohub">zn<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M8.2 5.6 L12.6 10 L8.2 14.4" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>hub.</div>
+    <div class="steps" id="steps" aria-label="Етапи гри"></div>
+    <div class="handle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>yanina_znohub_hist</span></div>
+  </div>
+</header>
+
+<main id="app"></main>
+<div class="fb" id="fb" role="status" aria-live="polite"></div>
+
+<script>
+const CHEV = '<svg class="chev CLS" viewBox="0 0 200 100" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="16" stroke-linejoin="miter"><path d="M70 -10 L20 50 L70 110"/><path d="M125 -10 L75 50 L125 110"/><path d="M180 -10 L130 50 L180 110"/></g></svg>';
+const banner = (t, tag='h2') => `<div class="banner">${CHEV.replace('CLS','l')}${CHEV.replace('CLS','r')}<${tag}>${t}</${tag}></div>`;
+
+/* ---------- Data ---------- */
+const PARTIES = {
+  rup:   {abbr:"РУП", full:"Революційна українська партія", yr:"1900", clue:"Харків, перша партія Наддніпрянщини", lead:"Д. Антонович, Б. Камінський, Л. Мацієвич, М. Русов",
+          fact:"Перша політична партія Наддніпрянської України, створена в 1900 р. у Харкові. Соціалістичний напрям. М. Міхновський уклав для неї програму «Самостійна Україна», але незабаром РУП перейшла на засади автономістів."},
+  spilka:{abbr:"«Спілка»", full:"Українська соціал-демократична спілка", yr:"1904", clue:"соціал-демократи, згодом у РСДРП (меншовики)", lead:"М. Меленевський",
+          fact:"Від РУП відкололася соціал-демократична «Спілка» (1904 р.). Вона сповідувала соціалістичні ідеї й у 1905 р. приєдналася до РСДРП (меншовиків)."},
+  usdrp: {abbr:"УСДРП", full:"Українська соціал-демократична робітнича партія", yr:"1905", clue:"селянство, соціалізм і автономія", lead:"В. Винниченко, С. Петлюра, М. Порш",
+          fact:"У 1905 р. РУП перейменували на УСДРП. Партія орієнтувалася на селянство, поєднувала соціалістичні та націоналістичні ідеї й виступала за автономію України."},
+  udp:   {abbr:"УДП", full:"Українська демократична партія", yr:"", clue:"створена під впливом РУП", lead:"лідерів у шпаргалці не названо",
+          fact:"Під впливом РУП Загальна українська організація, створена ще в 1897 р., вирішила створити Українську демократичну партію."},
+  urp:   {abbr:"УРП", full:"Українська радикальна партія", yr:"", clue:"група, що відкололася", lead:"лідерів у шпаргалці не названо",
+          fact:"Незабаром від УДП відкололася група, яка утворила Українську радикальну партію."},
+  udrp:  {abbr:"УДРП", full:"Українська демократично-радикальна партія", yr:"1905", clue:"ліберально-демократичний напрям", lead:"А. Лотоцький, Є. Чикаленко, С. Єфремов, Б. Грінченко",
+          fact:"У 1905 р. УДП і УРП об’єдналися в УДРП. Партія відстоювала ліберально-демократичні цінності та ідею автономії України."},
+  tup:   {abbr:"ТУП", full:"Товариство українських поступовців", yr:"1908", clue:"нелегальне об’єднання українських сил", lead:"М. Грушевський, В. Винниченко",
+          fact:"ТУП (1908 р.) — нелегальна громадсько-політична організація, що об’єднала українські політичні сили Наддніпрянщини. Ідеї: парламентаризм, перебудова росії на федеративних засадах, національно-територіальна автономія."},
+  unp:   {abbr:"УНП", full:"Українська народна партія", yr:"1902", clue:"цілковита незалежність України", lead:"М. Міхновський, О. Макаренко",
+          fact:"УНП створив М. Міхновський у 1902 р. Лише вона стояла на принципах цілковитої державної самостійності України."},
+  usp:   {abbr:"УСП", full:"Українська соціалістична партія", yr:"1900", clue:"мета: соціалістична демократична республіка", lead:"Б. Ярошевський, М. Меленевський",
+          fact:"УСП (1900 р.) сповідувала соціалістичні ідеї. Її кінцева мета — українська соціалістична демократична республіка."}
+};
+
+const LEADERS = [
+  {id:"l1", name:"Д. Антонович", p:["rup"]},
+  {id:"l2", name:"Б. Камінський", p:["rup"]},
+  {id:"l3", name:"Л. Мацієвич", p:["rup"]},
+  {id:"l4", name:"М. Русов", p:["rup"]},
+  {id:"l5", name:"Б. Ярошевський", p:["usp"]},
+  {id:"l6", name:"М. Меленевський", p:["usp","spilka"]},
+  {id:"l7", name:"М. Меленевський", p:["usp","spilka"]},
+  {id:"l8", name:"М. Міхновський", p:["unp"]},
+  {id:"l9", name:"О. Макаренко", p:["unp"]},
+  {id:"l10", name:"В. Винниченко", p:["usdrp","tup"]},
+  {id:"l11", name:"В. Винниченко", p:["usdrp","tup"]},
+  {id:"l12", name:"С. Петлюра", p:["usdrp"]},
+  {id:"l13", name:"М. Порш", p:["usdrp"]},
+  {id:"l14", name:"А. Лотоцький", p:["udrp"]},
+  {id:"l15", name:"Є. Чикаленко", p:["udrp"]},
+  {id:"l16", name:"С. Єфремов", p:["udrp"]},
+  {id:"l17", name:"Б. Грінченко", p:["udrp"]},
+  {id:"l18", name:"М. Грушевський", p:["tup"]}
+];
+const BOARD_ORDER = ["rup","usp","unp","spilka","usdrp","udrp","tup"];
+
+const CURRENTS = [
+  {id:"c1", name:"УНП", sub:"Українська народна партія", t:"sam", why:"УНП — єдина партія, що вимагала повної державної незалежності України."},
+  {id:"c2", name:"«Самостійна Україна»", sub:"брошура, 1900 р.", t:"sam", why:"Брошура Міхновського вперше в Наддніпрянщині відкрито проголосила боротьбу за незалежну державу."},
+  {id:"c3", name:"М. Міхновський", sub:"автор брошури, засновник УНП", t:"sam", why:"З іменем Міхновського пов’язують зародження самостійницького руху в Наддніпрянщині."},
+  {id:"c5", name:"РУП", sub:"Революційна українська партія", t:"avt", why:"Пастка: РУП почала з брошури Міхновського, але згодом перейшла на засади автономістів."},
+  {id:"c6", name:"УСДРП", sub:"соціал-демократи", t:"avt", why:"УСДРП виступала за автономію України, а не за повну незалежність."},
+  {id:"c7", name:"УДРП", sub:"демократи-радикали", t:"avt", why:"УДРП відстоювала ліберально-демократичні цінності та ідею автономії України."},
+  {id:"c8", name:"ТУП", sub:"Товариство українських поступовців", t:"avt", why:"ТУП прагнуло федеративної Росії та національно-територіальної автономії."},
+  {id:"c9", name:"М. Грушевський", sub:"лідер ТУП", t:"avt", why:"Грушевський — один із головних представників автономістської течії."},
+  {id:"c10", name:"В. Винниченко", sub:"лідер УСДРП", t:"avt", why:"Винниченко належав до автономістської течії."}
+];
+
+/* ---------- State ---------- */
+let S;
+function reset(){
+  S = {stage:-1, sel:null, placed:{}, err:[0,0,0], ok:[0,0,0], mistakes:[], hints:false};
+}
+reset();
+
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+
+function renderSteps(){
+  $('#steps').innerHTML = [1,2,3].map((n,i)=>{
+    const c = i<S.stage||S.stage===3 ? 'done' : (i===S.stage?'on':'');
+    return `<span class="step ${c}" aria-label="Етап ${n}">${n}</span>`;
+  }).join('');
+}
+
+/* ---------- Intro ---------- */
+function intro(){
+  S.stage=-1; renderSteps(); app.className='';
+  app.innerHTML = `<div class="intro">
+    ${banner('Родовід партій','h1')}
+    <p class="lead">Партії Наддніпрянської України 1900–1908 рр. відколювались, об’єднувались і змінювали назви. Відтвори їхній родовід, і плутанина з абревіатурами зникне. Гра йде в парі зі шпаргалкою «Партії Наддніпрянської України»: спершу переглянь її, потім перевір себе.</p>
+    <div class="plan">
+      <div><b>1</b><strong>Дерево партій</strong><p>Постав кожну партію на її місце в схемі відколів, злиттів і перейменувань.</p></div>
+      <div><b>2</b><strong>Лідери</strong><p>Розподіли лідерів між партіями.</p></div>
+      <div><b>3</b><strong>Дві течії</strong><p>Самостійники чи автономісти? Розклади партії й діячів.</p></div>
+    </div>
+    <p class="center"><button class="btn" id="go">Почати гру</button></p>
+    <p class="center" style="color:var(--muted);font-size:14px;margin-top:-6px">На телефоні: торкнись картки, потім місця. На комп’ютері можна перетягувати.</p>
+  </div>`;
+  $('#go').onclick = ()=>startStage(0);
+}
+
+/* ---------- Stage engine ---------- */
+const STAGES = [
+  {title:'Дерево партій', task:'Обери партію з колоди й постав її у схему. Підказкою є рік, короткий опис і тип зв’язку на стрілці.', pool:'Партії',
+   items:()=>Object.keys(PARTIES).map(k=>({id:k, t:k, name:PARTIES[k].abbr, sub:PARTIES[k].full, why:PARTIES[k].fact}))},
+  {title:'Лідери партій', task:'Розподіли лідерів між партіями. Крапки показують, скільки лідерів ще бракує. Деякі діячі у шпаргалці згадуються у двох партіях, тому їхні картки трапляються двічі.', pool:'Лідери',
+   items:()=>LEADERS.map(l=>({id:l.id, t:l.p, name:l.name, sub:l.p.length>1?'у шпаргалці згадується у двох партіях':'', why:`За шпаргалкою ${l.name} — лідер: ${l.p.map(k=>PARTIES[k].abbr).join(', ')}.`}))},
+  {title:'Самостійники чи автономісти', task:'Розклади партії й діячів за течіями. Одна з карток — пастка, будь уважним.', pool:'Картки',
+   items:()=>CURRENTS.map(c=>({id:c.id, t:c.t, name:c.name, sub:c.sub, why:c.why}))}
+];
+
+function startStage(i){
+  S.stage=i; S.sel=null; S.placed={}; S.items=shuffle(STAGES[i].items());
+  window.scrollTo({top:0});
+  renderSteps(); hideFb();
+  app.className='playing';
+  app.innerHTML = `<div class="stage-head">${banner(STAGES[i].title)}<p class="task">${STAGES[i].task}</p></div>
+    <div class="layout">
+      <div id="board"></div>
+      <aside class="pool" aria-label="Колода"><h3 id="poolh"></h3><div class="pool-list" id="pool"></div>
+        ${i===0?'<div class="pool-tools"><button class="chipbtn" id="hint" aria-pressed="false">Показати лідерів</button></div>':''}
+      </aside>
+    </div>
+    <div class="next" id="next"><button class="btn" id="nextb">${i<2?'Наступний етап':'Переглянути результат'}</button></div>`;
+  if(i===0){ const h=$('#hint'); h.onclick=()=>{S.hints=!S.hints;h.setAttribute('aria-pressed',S.hints);renderBoard();}; }
+  $('#nextb').onclick = ()=> i<2 ? startStage(i+1) : results();
+  renderBoard(); renderPool();
+}
+
+function renderPool(){
+  const left = S.items.filter(it=>!S.placed[it.id]);
+  $('#poolh').textContent = `${STAGES[S.stage].pool}: залишилось ${left.length}`;
+  const pool = $('#pool');
+  pool.innerHTML = left.length ? left.map(it=>`<button class="pcard ${S.sel===it.id?'sel':''}" draggable="true" data-id="${it.id}" aria-pressed="${S.sel===it.id}"><b>${it.name}</b>${it.sub?`<small>${it.sub}</small>`:''}</button>`).join('')
+    : '<p class="empty">Усе на місцях.</p>';
+  pool.querySelectorAll('.pcard').forEach(b=>{
+    b.onclick=()=>{ S.sel = S.sel===b.dataset.id?null:b.dataset.id; renderPool(); armBoard(); };
+    b.ondragstart=e=>{ S.sel=b.dataset.id; e.dataTransfer.setData('text/plain',b.dataset.id); e.dataTransfer.effectAllowed='move'; };
+  });
+  armBoard();
+  if(!left.length) $('#next').classList.add('show');
+}
+function armBoard(){ const b=$('#board'); if(b) b.classList.toggle('armed', !!S.sel); }
+
+function bindTargets(){
+  document.querySelectorAll('[data-target]').forEach(el=>{
+    el.onclick=()=>{ if(S.sel) tryPlace(S.sel, el.dataset.target, el); };
+    el.ondragover=e=>{e.preventDefault(); el.classList.add('over');};
+    el.ondragleave=()=>el.classList.remove('over');
+    el.ondrop=e=>{e.preventDefault(); el.classList.remove('over'); const id=e.dataTransfer.getData('text/plain')||S.sel; if(id) tryPlace(id, el.dataset.target, el);};
+  });
+}
+
+function tryPlace(id, target, el){
+  const it = S.items.find(x=>x.id===id); if(!it||S.placed[id]) return;
+  if(isCorrect(it,target)){
+    S.placed[id]=target; S.ok[S.stage]++; S.sel=null;
+    renderBoard(); renderPool();
+    const ne = document.querySelector(`[data-target="${target}"]`); if(ne){ne.classList.remove('pop'); void ne.offsetWidth; ne.classList.add('pop');}
+    showFb(true, `Правильно: ${it.name}`, S.stage===1 ? '' : it.why);
+  } else {
+    S.err[S.stage]++;
+    if(!S.mistakes.some(m=>m.id===id&&m.st===S.stage)) S.mistakes.push({id, st:S.stage, name:it.name, why:it.why});
+    el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+    showFb(false, `Ні, ${it.name} сюди не підходить`, wrongHint(it));
+  }
+}
+function isCorrect(it,target){
+  if(Array.isArray(it.t)) return it.t.includes(target) && !S.items.some(x=>S.placed[x.id]===target && x.name===it.name);
+  return it.t===target;
+}
+function wrongHint(it){
+  if(S.stage===0){ const p=PARTIES[it.t]; return p.yr ? `Шукай місце з роком ${p.yr}: ${p.clue}. Підказка: картка 3 шпаргалки.` : `Шукай місце з описом: ${p.clue}. Підказка: картка 3 шпаргалки.`; }
+  if(S.stage===1){ return 'Пригадай картки 4–8 шпаргалки і спробуй іншу партію.'; }
+  return 'Подумай, чого саме вимагали: повної незалежності чи автономії? Підказка: картка 2 шпаргалки.';
+}
+
+/* ---------- Boards per stage ---------- */
+function slot(k){
+  const p=PARTIES[k];
+  if(S.placed[k]) return `<div class="slot filled"><span class="abbr">${p.abbr}</span><span class="full">${p.full}</span>${p.yr?`<span class="yr2">${p.yr}</span>`:''}</div>`;
+  return `<button class="slot" data-target="${k}" aria-label="Місце: ${p.yr?p.yr+', ':''}${p.clue}">${p.yr?`<span class="yr">${p.yr}</span>`:''}<span class="clue">${p.clue}</span>${S.hints?`<span class="lead">${p.lead}</span>`:''}</button>`;
+}
+const vlink=(t,left)=>`<div class="row vlink ${left?'left':''}"><div class="v"><span class="lbl">${t}</span></div></div>`;
+const hlink=t=>`<div class="hlink"><span class="lbl">${t}</span></div>`;
+
+function renderBoard(){
+  const b=$('#board'); if(!b) return;
+  if(S.stage===0){
+    b.innerHTML = `
+    <section class="branch"><h3>Ліберально-демократична гілка</h3><p class="sub">Від громадської організації до злиття двох партій</p>
+      <div class="row center"><div class="anchor"><span class="abbr">1897</span><span class="full">Загальна українська організація (дано)</span></div></div>
+      ${vlink('створює партію')}
+      <div class="row pair">${slot('udp')}${hlink('відкол')}${slot('urp')}</div>
+      <div class="merge"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M24 0 C24 55 50 45 50 100 M76 0 C76 55 50 45 50 100" fill="none" stroke="var(--red)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><span class="lbl">злиття</span></div>
+      <div class="row center">${slot('udrp')}</div>
+    </section>
+    <section class="branch"><h3>Соціалістична гілка</h3><p class="sub">Перша партія Наддніпрянщини та її спадкоємці</p>
+      <div class="row pair">${slot('rup')}${hlink('відкол')}${slot('spilka')}</div>
+      ${vlink('нова назва',true)}
+      <div class="row pair">${slot('usdrp')}<div></div><div class="note">РУП не зникла, а змінила назву</div></div>
+    </section>
+    <section class="branch"><h3>Поза гілками</h3><p class="sub">Партії та організації, які у шпаргалці стоять окремо, без відколів чи злиттів</p>
+      <div class="row pair">${slot('unp')}<div></div>${slot('usp')}</div>
+      <div style="height:14px"></div>
+      <div class="row center">${slot('tup')}</div>
+    </section>`;
+  } else if(S.stage===1){
+    b.innerHTML = `<div class="boards">${BOARD_ORDER.map(k=>{
+      const need=[...new Set(LEADERS.filter(l=>l.p.includes(k)).map(l=>l.name))]; const got=S.items.filter(x=>S.placed[x.id]===k).map(x=>x.name);
+      const full=got.length===need.length;
+      return `<button class="board ${full?'full':''}" data-target="${k}" ${full?'disabled':''} aria-label="${PARTIES[k].full}">
+        <span class="abbr">${PARTIES[k].abbr}</span><span class="full-n">${PARTIES[k].full}</span>
+        <span class="dots">${need.map((_,i)=>`<span class="${i<got.length?'on':''}"></span>`).join('')}</span>
+        <span class="got">${got.map(n=>`<span>${n}</span>`).join('')}</span></button>`;
+    }).join('')}</div>`;
+  } else {
+    const col=t=>CURRENTS.filter(c=>c.t===t&&S.placed[c.id]).map(c=>`<span>${c.name}</span>`).join('');
+    b.innerHTML = `<div class="baskets">
+      <button class="basket" data-target="sam"><h3>Самостійницька</h3><p>Повна державна незалежність України</p><span class="got">${col('sam')}</span></button>
+      <button class="basket" data-target="avt"><h3>Автономістська</h3><p>Автономія України у федеративній Росії</p><span class="got">${col('avt')}</span></button>
+    </div>`;
+  }
+  bindTargets(); armBoard();
+}
+
+/* ---------- Feedback ---------- */
+let fbT;
+function showFb(ok,title,text){
+  const f=$('#fb'); clearTimeout(fbT);
+  f.className='fb show '+(ok?'good':'bad');
+  f.innerHTML=`<div><b>${title}</b>${text?`<p>${text}</p>`:''}</div><button class="x" aria-label="Закрити">×</button>`;
+  f.querySelector('.x').onclick=hideFb;
+  fbT=setTimeout(hideFb, ok?6000:7000);
+}
+function hideFb(){ const f=$('#fb'); f.className='fb'; }
+
+/* ---------- Results ---------- */
+function results(){
+  S.stage=3; renderSteps(); hideFb(); app.className='';
+  const ok=S.ok.reduce((a,b)=>a+b,0), er=S.err.reduce((a,b)=>a+b,0);
+  const pct=Math.round(ok/(ok+er)*100);
+  let best=null; try{ best=+localStorage.getItem('znohub-rodovid-best')||null; if(!best||pct>best){localStorage.setItem('znohub-rodovid-best',pct);} }catch(e){}
+  const msg = pct>=90?'Родовід у тебе в голові. На НМТ ця тема не страшна.':pct>=70?'Добрий результат. Переглянь помилки нижче і пройди ще раз.':'Тема ще плутається. Перегорни шпаргалку «Партії Наддніпрянської України» й спробуй знову.';
+  const names=['Дерево партій','Лідери партій','Самостійники чи автономісти'];
+  app.innerHTML=`<div class="res">
+    ${banner('Результат')}
+    <div class="score"><div class="ring" style="--p:${pct}"><span>${pct}%</span></div>
+      <div><h2>Точність ${pct}%</h2><p>${msg}</p>${best&&best>pct?`<p style="margin-top:6px">Твій рекорд: ${best}%</p>`:''}</div></div>
+    <div class="tbl">${names.map((n,i)=>`<div><span>${n}</span><strong>${S.err[i]} ${plural(S.err[i])}</strong></div>`).join('')}</div>
+    ${S.mistakes.length?`<div class="mist"><h3>Що варто повторити</h3><ul>${S.mistakes.map(m=>`<li><strong>${m.name}.</strong> ${m.why}</li>`).join('')}</ul></div>`:''}
+    <div class="actions"><button class="btn" id="again">Пройти ще раз</button><button class="btn ghost" id="home">На початок</button></div>
+  </div>`;
+  $('#again').onclick=()=>{const h=S.hints;reset();S.hints=h;startStage(0);};
+  $('#home').onclick=()=>{reset();intro();};
+  window.scrollTo({top:0});
+}
+function plural(n){ const a=n%10,b=n%100; if(a===1&&b!==11) return 'помилка'; if(a>=2&&a<=4&&(b<12||b>14)) return 'помилки'; return 'помилок'; }
+
+intro();
+</script>
+</body>
+</html>
